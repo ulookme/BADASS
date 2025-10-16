@@ -1,0 +1,16 @@
+FROM alpine:latest
+
+# Installation des outils de base
+RUN apk update && apk add --no-cache \
+    busybox \
+    iproute2 \
+    iputils \
+    bash \
+    tcpdump \
+    net-tools
+
+# Configuration pour GNS3
+ENV TERM=xterm
+
+WORKDIR /root
+CMD ["/bin/bash"]

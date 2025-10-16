@@ -1,0 +1,53 @@
+# ===============================================
+# Configuration ROUTEUR_CHAJJAR
+# ===============================================
+# Description: Routeur avec BGP, OSPF, IS-IS
+# Services: Zebra, BGPd, OSPFd, ISISd
+# ===============================================
+
+# === ZEBRA Configuration ===
+# Fichier: /etc/quagga/zebra.conf
+hostname routeur_chajjar
+password zebra
+enable password zebra
+
+# Interface vers le host
+interface eth0
+ description Link to host_chajjar-1
+ ip address 192.168.1.1/24
+ no shutdown
+
+# Interface loopback
+interface lo
+ ip address 1.1.1.1/32
+
+log file /var/log/quagga/zebra.log
+
+# === BGP Configuration ===
+# Fichier: /etc/quagga/bgpd.conf
+router bgp 65001
+ bgp router-id 1.1.1.1
+ network 192.168.1.0/24
+ network 1.1.1.1/32
+
+log file /var/log/quagga/bgpd.log
+
+# === OSPF Configuration ===
+# Fichier: /etc/quagga/ospfd.conf
+router ospf
+ ospf router-id 1.1.1.1
+ network 192.168.1.0/24 area 0
+ network 1.1.1.1/32 area 0
+
+log file /var/log/quagga/ospfd.log
+
+# === IS-IS Configuration ===
+# Fichier: /etc/quagga/isisd.conf
+interface eth0
+ ip router isis AREA1
+
+router isis AREA1
+ net 49.0001.0001.0001.0001.00
+ is-type level-1-2
+
+log file /var/log/quagga/isisd.log

@@ -1,0 +1,28 @@
+FROM alpine:latest
+
+# Installation de Quagga et outils
+RUN apk update && apk add --no-cache \
+    quagga \
+    busybox \
+    iproute2 \
+    bash \
+    iptables \
+    tcpdump \
+    net-tools
+
+# Création des répertoires de configuration
+RUN mkdir -p /etc/quagga /var/log/quagga && \
+    touch /etc/quagga/zebra.conf \
+          /etc/quagga/bgpd.conf \
+          /etc/quagga/ospfd.conf \
+          /etc/quagga/isisd.conf && \
+    chown -R quagga:quagga /etc/quagga /var/log/quagga && \
+    chmod 640 /etc/quagga/*.conf
+
+# Script de démarrage
+COPY start_services.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/start_services.sh
+
+ENV TERM=xterm
+WORKDIR /root
+CMD ["/usr/local/bin/start_services.sh"]
